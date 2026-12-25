@@ -1,2 +1,4 @@
 /build/
 *.vcd
+*.vvp
+!synchronous_fifo/build/sync_fifo.vcd

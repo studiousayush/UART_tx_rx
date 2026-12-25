@@ -1,0 +1,31 @@
+name: RTL simulation
+
+on:
+  push:
+    paths:
+      - 'rtl/**'
+      - 'tb/**'
+      - 'synchronous_fifo/**'
+      - 'Makefile'
+      - '.github/workflows/rtl-simulation.yml'
+  pull_request:
+    paths:
+      - 'rtl/**'
+      - 'tb/**'
+      - 'synchronous_fifo/**'
+      - 'Makefile'
+      - '.github/workflows/rtl-simulation.yml'
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    name: Run FIFO and UART testbenches
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Simulate UART project
+        run: make sim
+      - name: Simulate synchronous FIFO project
+        run: make -C synchronous_fifo sim

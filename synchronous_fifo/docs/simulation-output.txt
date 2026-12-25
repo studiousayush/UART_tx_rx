@@ -1,0 +1,29 @@
+rm -rf build
+mkdir -p build
+iverilog -g2012 -Wall -s tb_sync_fifo -o build/tb_sync_fifo.vvp rtl/sync_fifo.sv tb/tb_sync_fifo.sv
+vvp build/tb_sync_fifo.vvp
+VCD info: dumpfile build/sync_fifo.vcd opened for output.
+PASS: reset starts empty
+PASS: read while empty raises underflow
+PASS: underflow is a one-cycle pulse
+PASS: four writes fill the FIFO
+PASS: write while full raises overflow
+PASS: overflow is a one-cycle pulse
+PASS: full simultaneous operation returns old head
+PASS: full simultaneous operation keeps occupancy and has no error
+PASS: read data is 0x20
+PASS: read data is 0x30
+PASS: read data is 0x40
+PASS: read data is 0x55
+PASS: FIFO drains in first-in, first-out order
+PASS: empty simultaneous request writes and flags the read
+PASS: read data is 0xa6
+PASS: single-word enqueue and dequeue completes cleanly
+PASS: read data is 0xc1
+PASS: read data is 0xc2
+PASS: read data is 0xc3
+PASS: read data is 0xc4
+PASS: wrapped pointers preserve ordering
+
+RESULT: 21 passed, 0 failed
+tb/tb_sync_fifo.sv:149: $finish called at 266000 (1ps)

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">FIFO timing example</title>
+  <desc id="desc">Timing illustration showing two writes followed by two reads, occupancy changing from zero to two and back to zero.</desc>
+  <defs><style>
+    .bg{fill:#f8fbff}.head{font:700 22px system-ui,sans-serif;fill:#112847}.text{font:14px system-ui,sans-serif;fill:#334b68}.muted{font:12px system-ui,sans-serif;fill:#64748b}
+    .grid{stroke:#d8e2ef;stroke-width:1}.axis{stroke:#8497ae;stroke-width:1.5}.sig{stroke:#2563eb;stroke-width:3;fill:none}.green{stroke:#059669;stroke-width:3;fill:none}
+    .dash{stroke:#9aacc2;stroke-dasharray:4 5}.chip{fill:#e8f1ff;stroke:#adc5e9}.chipg{fill:#e7f8f0;stroke:#9bd6b8}
+  </style></defs>
+  <rect width="1000" height="330" rx="20" class="bg"/>
+  <text x="34" y="42" class="head">Example: enqueue A, enqueue B, dequeue A, dequeue B</text>
+  <text x="34" y="65" class="muted">Signals are sampled on rising clock edges. This diagram is illustrative; inspect the VCD for the complete simulation trace.</text>
+  <g class="grid">
+    <path d="M190 82V278M290 82V278M390 82V278M490 82V278M590 82V278M690 82V278M790 82V278M890 82V278"/>
+  </g>
+  <g class="axis"><path d="M180 90H920M180 130H920M180 170H920M180 210H920M180 250H920M180 278H920"/></g>
+  <g class="text">
+    <text x="34" y="105">clk</text><text x="34" y="145">wr_en</text><text x="34" y="185">rd_en</text><text x="34" y="225">count</text><text x="34" y="265">rd_data</text>
+  </g>
+  <path d="M190 90V78H240V90H290V78H340V90H390V78H440V90H490V78H540V90H590V78H640V90H690V78H740V90H790V78H840V90H890V78H920" class="sig"/>
+  <path d="M190 130H290V112H390V130H490V130H590V130H690V130H790V130H890V130H920" class="sig"/>
+  <path d="M190 170H590V170H690V152H790V170H890V152H920" class="green"/>
+  <g class="text"><text x="220" y="122">write A</text><text x="320" y="122">write B</text><text x="622" y="162">read</text><text x="822" y="162">read</text></g>
+  <g>
+    <rect x="190" y="211" width="100" height="28" rx="7" class="chip"/><text x="240" y="230" text-anchor="middle" class="text">0 → 1</text>
+    <rect x="290" y="211" width="100" height="28" rx="7" class="chip"/><text x="340" y="230" text-anchor="middle" class="text">1 → 2</text>
+    <rect x="590" y="211" width="100" height="28" rx="7" class="chipg"/><text x="640" y="230" text-anchor="middle" class="text">2 → 1</text>
+    <rect x="790" y="211" width="100" height="28" rx="7" class="chipg"/><text x="840" y="230" text-anchor="middle" class="text">1 → 0</text>
+    <rect x="590" y="251" width="100" height="26" rx="7" class="chipg"/><text x="640" y="269" text-anchor="middle" class="text">A</text>
+    <rect x="790" y="251" width="100" height="26" rx="7" class="chipg"/><text x="840" y="269" text-anchor="middle" class="text">B</text>
+  </g>
+  <g class="muted"><text x="190" y="302" text-anchor="middle">idle</text><text x="290" y="302" text-anchor="middle">edge 1</text><text x="390" y="302" text-anchor="middle">edge 2</text><text x="590" y="302" text-anchor="middle">edge 4</text><text x="790" y="302" text-anchor="middle">edge 6</text><text x="890" y="302" text-anchor="middle">done</text></g>
+  <path d="M190 283H890" class="dash"/>
+</svg>
