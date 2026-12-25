@@ -1,51 +1,32 @@
-# VLSI Projects · RTL Design & Verification
+# UART transmitter and receiver (Verilog)
 
-Small, documented digital-design projects built from RTL through self-checking simulation. Each project includes source, testbench, run instructions, and verification evidence.
+A compact 8-bit UART TX/RX pair with configurable clock divider and optional even or odd parity. This learning project runs with Icarus Verilog and GNU Make.
 
-![RTL simulation](https://github.com/studiousayush/UART_tx_rx/actions/workflows/rtl-simulation.yml/badge.svg) ![SystemVerilog](https://img.shields.io/badge/HDL-Verilog%20%2F%20SystemVerilog-5B8FF9) ![Projects](https://img.shields.io/badge/projects-2-059669)
+## Features
 
-## Projects
+- 8 data bits, least significant bit first, one stop bit
+- Parameterized `CLKS_PER_BIT`
+- `parity_mode`: `2'd0` none, `2'd1` even, `2'd2` odd
+- Receiver checks the start bit near its center
+- One-clock `rx_valid`, `parity_error`, and `framing_error` pulses
+- Invalid stop bits do not produce `rx_valid`
+- Self-checking simulation covers normal frames, both parity types, bad parity, and bad stop bit
 
-### 1. UART transmitter and receiver
-
-8-bit UART TX/RX with a configurable clock divider, no/even/odd parity, framing detection, and a self-checking testbench.
-
-- [Project guide and interface](README-uart.md) <!-- replaced by source guide link below -->
-- [Transmitter RTL](rtl/uart_tx.v) · [Receiver RTL](rtl/uart_rx.v) · [Testbench](tb/tb_uart.v)
-- Run it from this repository root with `make sim`.
-
-### 2. Synchronous FIFO
-
-Parameterized single-clock FIFO with simultaneous read/write behavior, full/empty status, overflow/underflow pulses, assertions, and a committed waveform.
-
-- [FIFO project guide](synchronous_fifo/README.md)
-- [Architecture diagram](synchronous_fifo/docs/fifo-architecture.svg) · [Timing diagram](synchronous_fifo/docs/fifo-waveform.svg)
-- [SystemVerilog RTL](synchronous_fifo/rtl/sync_fifo.sv) · [Testbench](synchronous_fifo/tb/tb_sync_fifo.sv)
-- Run it with `make -C synchronous_fifo sim`.
-
-## Quick start
-
-Install [Icarus Verilog](https://steveicarus.github.io/iverilog/) and GNU Make, then run both simulations:
+## Run
 
 ```sh
 make sim
-make -C synchronous_fifo sim
 ```
 
-Both testbenches print a PASS/FAIL summary. GitHub Actions runs them automatically on relevant pushes and pull requests.
+The test prints PASS/FAIL lines and creates `build/uart.vcd` for waveform inspection. Use `make clean` to remove generated files.
 
-## Repository map
+## Source layout
 
-```text
-.
-├── rtl/                      # UART transmitter and receiver
-├── tb/                       # UART self-checking testbench
-├── docs/                     # UART design notes
-└── synchronous_fifo/
-    ├── rtl/                  # Parameterized FIFO
-    ├── tb/                   # FIFO assertions and test scenarios
-    ├── docs/                 # Architecture, timing, and results
-    └── build/sync_fifo.vcd   # Captured simulator waveform
-```
+- `rtl/uart_tx.v` — transmitter
+- `rtl/uart_rx.v` — receiver
+- `tb/tb_uart.v` — testbench and serial-line fault injection
+- `docs/design.md` — interface, timing, and design notes
 
-These are educational RTL examples, not production-ready silicon IP. See each project's guide for implementation limits and behavior details.
+## Interface notes
+
+`tx_start` is sampled while `tx_busy` is low. The transmitter captures `tx_data` and `parity_mode` then. Hold the chosen `parity_mode` through a receive frame; the receiver latches it when it detects the start bit. `tx_serial` idles high. There is no input synchronizer or oversampling filter; for hardware use, synchronize the asynchronous RX pin to `clk` and validate the divider against the clock and baud-rate tolerance.
